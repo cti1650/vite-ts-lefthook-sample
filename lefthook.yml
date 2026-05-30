@@ -1,0 +1,21 @@
+# Lefthook configuration
+# Git hooks: 高速なローカルチェック
+# CI: プロジェクト全体の詳細チェック
+
+pre-commit:
+  parallel: true
+  commands:
+    oxlint:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npx oxlint {staged_files}
+    oxfmt:
+      glob: "*.{js,ts,jsx,tsx}"
+      run: npx oxfmt --check {staged_files}
+    secretlint:
+      glob: "*"
+      run: npx secretlint {staged_files}
+
+commit-msg:
+  commands:
+    commitlint:
+      run: npx commitlint --edit {1}
