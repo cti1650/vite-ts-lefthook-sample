@@ -1,9 +1,10 @@
 # Lefthook configuration
-# Git hooks: 高速なローカルチェック
+# pre-commit: ステージファイルに対して直列チェック（高速）
+# pre-push: 変更箇所に対して並列チェック（包括的）
 # CI: プロジェクト全体の詳細チェック
 
 pre-commit:
-  parallel: true
+  parallel: false
   commands:
     oxlint:
       glob: "*.{js,ts,jsx,tsx}"
@@ -19,3 +20,13 @@ commit-msg:
   commands:
     commitlint:
       run: npx commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  commands:
+    typecheck:
+      run: npx tsc --noEmit
+    test:
+      run: npx vitest run --changed HEAD~1
+    knip:
+      run: npx knip
