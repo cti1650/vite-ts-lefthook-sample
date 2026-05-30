@@ -13,6 +13,18 @@ dist-ssr
 *.local
 coverage
 
+# TypeScript
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Lefthook local overrides
+lefthook-local.yml
+.lefthook-local.yml
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

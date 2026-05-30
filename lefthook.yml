@@ -11,7 +11,8 @@ pre-commit:
       run: npx oxlint {staged_files}
     oxfmt:
       glob: "*.{js,ts,jsx,tsx}"
-      run: npx oxfmt --check {staged_files}
+      run: npx oxfmt {staged_files}
+      stage_fixed: true
     secretlint:
       glob: "*"
       run: npx secretlint {staged_files}
@@ -27,6 +28,13 @@ pre-push:
     typecheck:
       run: npx tsc --noEmit
     test:
-      run: npx vitest run --changed HEAD~1
+      # origin/main から HEAD までの差分に関連するテストを実行。
+      # origin/main が無い環境（初期化直後など）では全テストにフォールバック。
+      run: |
+        if git rev-parse --verify --quiet origin/main >/dev/null; then
+          npx vitest run --changed origin/main
+        else
+          npx vitest run
+        fi
     knip:
       run: npx knip
