@@ -45,18 +45,24 @@ npm run dev
 
 ### pre-push (並列・包括)
 
-- typecheck: `tsc --noEmit`
-- test: `origin/main` との差分に関連するテストを実行（無い場合は全件）
-- knip: 未使用コード/依存検出
+- typecheck: `tsc --noEmit` （glob: `*.{ts,tsx,json}` — 関連変更が無ければ skip）
+- test: `vitest run --changed origin/main`（無い環境では全件）
+- knip: 未使用コード/依存検出（glob: `*.{ts,tsx,json,html}`）
 
 ## CI (GitHub Actions)
 
-`check` ジョブで `npm ci` を 1 回だけ行い、以下を直列 step として実行（`if: always()` で全 step の結果を集約）:
+`setup` ジョブで `npm ci` + `node_modules` キャッシュを作成し、以降の各 check を並列ジョブで実行。
 
-- Lint / Format Check / Type Check / Test / Secretlint / Knip
-- Commitlint（PR の commit 全件）
+- **並列 jobs**: Lint / Format Check / Type Check / Test / Secret Lint / Unused Code Check
+- **Commit Lint**: PR の base..head 範囲の commit を検証（PR イベント時のみ）
+- **Build**: 全 check 通過後に実行
 
-`build` ジョブは `check` 通過後に実行。
+### concurrency
+
+`concurrency.group = workflow + ref` を設定。
+
+- **PR**: `cancel-in-progress: true` で連続 push 時に古い run を自動キャンセル
+- **main への push**: キャンセルせず履歴を保持
 
 ## Node バージョン
 
