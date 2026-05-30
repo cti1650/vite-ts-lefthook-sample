@@ -68,6 +68,14 @@ npm run dev
 
 `.nvmrc` で固定（Node 24 — Active LTS）。`nvm use` で切替可能。
 
+## 依存関係の自動更新
+
+[.github/dependabot.yml](.github/dependabot.yml) で **毎週月曜** に npm / github-actions の更新 PR を作成。dev/prod / actions ごとにグループ化し、minor/patch を 1 PR にまとめる。
+
+## ライセンス
+
+[MIT License](LICENSE)
+
 ## 技術スタック
 
 - [Vite](https://vite.dev/) - ビルドツール

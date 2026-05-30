@@ -11,6 +11,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# 最小権限の原則: 全 job 共通で contents: read のみ付与。
+permissions:
+  contents: read
+
 jobs:
   setup:
     name: Setup

@@ -2,6 +2,17 @@
   "name": "vite-ts-lefthook-sample",
   "version": "0.0.0",
   "private": true,
+  "description": "Vite + TypeScript + Lefthook による開発環境のサンプルプロジェクト",
+  "homepage": "https://github.com/cti1650/vite-ts-lefthook-sample#readme",
+  "bugs": {
+    "url": "https://github.com/cti1650/vite-ts-lefthook-sample/issues"
+  },
+  "license": "MIT",
+  "author": "cti1650",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cti1650/vite-ts-lefthook-sample.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
