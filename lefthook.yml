@@ -26,8 +26,10 @@ pre-push:
   parallel: true
   commands:
     typecheck:
+      glob: "*.{ts,tsx,json}"
       run: npx tsc --noEmit
     test:
+      # vitest 自身が --changed で関連ファイルに絞るので glob は不要。
       # origin/main から HEAD までの差分に関連するテストを実行。
       # origin/main が無い環境（初期化直後など）では全テストにフォールバック。
       run: |
@@ -37,4 +39,5 @@ pre-push:
           npx vitest run
         fi
     knip:
+      glob: "*.{ts,tsx,json,html}"
       run: npx knip
